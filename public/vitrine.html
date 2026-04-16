@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine Pública - Fiorino Tips</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="display: flex; flex-direction: column;">
+
+  <header class="topbar" style="margin-left: 0; justify-content: center; position: relative;">
+    <div style="text-align: center;">
+      <div class="page-title" id="vitrine-name">Carregando...</div>
+      <div class="page-subtitle">Histórico Auditado de Apostas</div>
+    </div>
+    <div style="position: absolute; right: 28px;">
+      <button class="btn btn-secondary btn-sm" onclick="window.location.href='login.html'">Quero minha Planilha</button>
+    </div>
+  </header>
+
+  <main class="content" style="max-width: 1200px; margin: 0 auto; width: 100%;">
+    
+    <!-- DASHBOARD REDUZIDO -->
+    <section>
+      <div class="metrics-grid" id="metrics-grid">
+        <!-- Renderizado via JS -->
+      </div>
+      
+      <div class="charts-grid" style="grid-template-columns: 1fr;">
+        <div class="chart-card">
+          <div class="chart-title">Evolução do Lucro</div>
+          <div class="chart-sub">P&L acumulado ao longo do tempo</div>
+          <div class="chart-wrap" style="height:300px"><canvas id="chart-pnl"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO DE APOSTAS -->
+    <section style="margin-top: 32px">
+      <div class="table-header">
+        <div>
+          <div style="font-size:18px;font-weight:800">Histórico de Apostas</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div style="overflow-x:auto">
+          <table id="bets-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Casa</th>
+                <th>Tipo</th>
+                <th>Partida / Mercado / Seleção</th>
+                <th>Odd</th>
+                <th>Stake (R$)</th>
+                <th>Status</th>
+                <th>P&L</th>
+              </tr>
+            </thead>
+            <tbody id="bets-tbody">
+              <tr><td colspan="8" style="text-align: center;">Carregando apostas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="vitrine.js"></script>
+</body>
+</html>

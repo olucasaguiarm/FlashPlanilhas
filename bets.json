@@ -1,0 +1,98 @@
+{
+  "bets": [
+    {
+      "id": "1775354249237",
+      "createdAt": "2026-04-05T01:57:29.237Z",
+      "tipo": "simples",
+      "casa": "Betano",
+      "esporte": "Futebol",
+      "liga": "Handicap Asiático",
+      "partida": "Southampton - Arsenal",
+      "time_casa": "Southampton",
+      "time_visitante": "Arsenal",
+      "mercado": "Total de Gols",
+      "selecao": "Handicap Asiático -1",
+      "odd": 1.7,
+      "stake": 75,
+      "retorno_potencial": 127.5,
+      "data_evento": "04/04/2026",
+      "hora_evento": null,
+      "status": "red",
+      "lucro_prejuizo": -75,
+      "tipster": "Lucas"
+    },
+    {
+      "id": "1775354137325",
+      "createdAt": "2026-04-05T01:55:37.325Z",
+      "tipo": "multipla",
+      "status": "green",
+      "selecoes": [
+        {
+          "partida": "Freiburg x Bayern",
+          "mercado": "Vitória",
+          "selecao": "Vitória",
+          "odd": 2.02,
+          "liga": "Bundesliga"
+        },
+        {
+          "partida": "Leverkusen x Wolfsburg",
+          "mercado": "Vitória",
+          "selecao": "Vitória",
+          "odd": 1.75,
+          "liga": "Bundesliga"
+        }
+      ],
+      "tipster": "Fiorim",
+      "casa": "Superbet",
+      "odd_total": 3.53,
+      "stake": 50,
+      "lucro_prejuizo": 126.5
+    },
+    {
+      "id": "1775354039663",
+      "createdAt": "2026-04-05T01:53:59.663Z",
+      "tipo": "simples",
+      "casa": "Betano",
+      "esporte": "Futebol",
+      "liga": "Brasil - A",
+      "partida": "Vasco da Gama vs Botafogo-RJ",
+      "time_casa": "Vasco da Gama",
+      "time_visitante": "Botafogo-RJ",
+      "mercado": "Total de chutes",
+      "selecao": "3+",
+      "odd": 1.57,
+      "stake": 50,
+      "retorno_potencial": 78.05,
+      "data_evento": "04/04/2026",
+      "hora_evento": "21:00",
+      "status": "green",
+      "lucro_prejuizo": 28.5,
+      "tipster": "Lucas"
+    },
+    {
+      "id": "1775351815367",
+      "createdAt": "2026-04-05T01:16:55.367Z",
+      "tipo": "simples",
+      "casa": "Betano",
+      "esporte": "Futebol",
+      "liga": "Itália - C",
+      "partida": "Ascoli Calcio 1898 vs Vis Pesaro",
+      "time_casa": "Ascoli Calcio 1898",
+      "time_visitante": "Vis Pesaro",
+      "mercado": "Total de Gols",
+      "selecao": "Mais de 2",
+      "odd": 1.98,
+      "stake": 75,
+      "retorno_potencial": 148.5,
+      "data_evento": "04/04/2026",
+      "hora_evento": "96:26 +7",
+      "status": "green",
+      "lucro_prejuizo": 73.5,
+      "tipster": "Lucas"
+    }
+  ],
+  "settings": {
+    "bankroll": 1000,
+    "unitValue": 75
+  }
+}

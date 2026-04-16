@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Fiorino Tips</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="upload-container" style="margin-top: 100px;">
+    <div class="upload-hero">
+      <h2>Entrar no Fiorino Tips</h2>
+      <p>Acesse seu painel exclusivo de Tipster</p>
+    </div>
+    <div class="review-card" style="display: block; box-shadow: var(--shadow-lg);">
+      <div class="field-group" style="margin-bottom: 12px;">
+        <label class="field-label">Email</label>
+        <input type="email" id="email" class="field-input" placeholder="seu@email.com">
+      </div>
+      <div class="field-group" style="margin-bottom: 24px; position: relative;">
+        <label class="field-label">Senha</label>
+        <div style="position: relative;">
+          <input type="password" id="password" class="field-input" placeholder="••••••••" style="padding-right: 40px;">
+          <button type="button" onclick="togglePassword()" style="position: absolute; right: 12px; top: 10px; background: none; border: none; font-size: 16px; cursor: pointer;" id="toggle-pw-btn">👁️</button>
+        </div>
+      </div>
+      
+      <div id="signup-fields" style="display: none;">
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label class="field-label">Username (Para a Vitrine)</label>
+          <input type="text" id="username" class="field-input" placeholder="lucasfiorim (sem espaços)">
+        </div>
+        <div class="field-group" style="margin-bottom: 24px;">
+          <label class="field-label">Nome de Exibição</label>
+          <input type="text" id="display-name" class="field-input" placeholder="Ex: Lucas Fiorim">
+        </div>
+      </div>
+      
+      <div class="review-actions" style="justify-content: center; flex-direction: column; gap: 10px;">
+        <button class="btn btn-primary" id="btn-login" style="width: 100%; justify-content: center; padding: 12px;" onclick="handleLogin()">Entrar na Plataforma</button>
+        <button class="btn btn-secondary" id="btn-signup" style="width: 100%; justify-content: center;" onclick="toggleSignup()">Não tem conta? Criar conta</button>
+      </div>
+      <div id="auth-error" style="color: var(--red); font-size: 13px; margin-top: 14px; text-align: center; font-weight: 600;"></div>
+    </div>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>

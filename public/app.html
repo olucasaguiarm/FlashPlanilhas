@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiorino Tips — Gestão de Apostas</title>
+  <meta name="description" content="Sistema profissional de gestão de apostas esportivas da equipe Fiorino Tips" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ── SIDEBAR ─────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="assets/logo.jpg" alt="Logo" style="width: 48px; border-radius: 8px;" />
+    <div style="display:flex; flex-direction:column; margin-left: 10px;">
+      <div class="logo-text">Fiorino Tips</div>
+      <div class="logo-sub">Gestão Profissional</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Dashboard</span>
+    </div>
+    <div class="nav-item" data-page="upload" onclick="navigate('upload')">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label">Nova Aposta</span>
+    </div>
+    <div class="nav-item" data-page="bets" onclick="navigate('bets')">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Minhas Apostas</span>
+      <span class="nav-badge" id="bets-count">0</span>
+    </div>
+    <div class="nav-item" data-page="analytics" onclick="navigate('analytics')">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">Análises</span>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="settings-btn" onclick="navigate('settings')">
+      <span style="font-size:16px">⚙️</span>
+      <span style="font-size:13px">Configurações</span>
+    </div>
+    <div class="settings-btn" style="color: var(--red); margin-top: 8px;" onclick="logout()">
+      <span style="font-size:16px">🚪</span>
+      <span style="font-size:13px">Sair / Logout</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ── MAIN ─────────────────────────────── -->
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="page-title" id="topbar-title">Dashboard</div>
+      <div class="page-subtitle" id="topbar-sub">Visão geral da sua banca</div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Alternar Tema" style="width: 36px; height: 36px; border-radius: 8px;">
+        ☀️
+      </button>
+      <div class="bankroll-badge">
+        <span>🏦 Banca:</span>
+        <span class="bankroll-value" id="topbar-bankroll">R$ 1.000,00</span>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="navigate('upload')">+ Nova Aposta</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ─────────────────────── -->
+    <section class="page active" id="page-dashboard">
+      <div class="metrics-grid" id="metrics-grid">
+        <!-- preenchido por JS -->
+      </div>
+      
+      <!-- Tipsters Grid -->
+      <div class="table-header" style="margin-top: 24px; margin-bottom: 12px;">
+        <div>
+          <div style="font-size:16px;font-weight:700">Performance por Tipster</div>
+        </div>
+      </div>
+      <div class="tipsters-grid" id="tipsters-grid">
+        <!-- preenchido por JS -->
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Evolução da Banca</div>
+          <div class="chart-sub">P&L acumulado ao longo do tempo</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-pnl"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Distribuição de Resultados</div>
+          <div class="chart-sub">Por tipo de desfecho</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-dist"></canvas></div>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">P&L por Casa de Aposta</div>
+          <div class="chart-sub">Resultado agregado por bookmaker</div>
+          <div class="chart-wrap" style="height:180px"><canvas id="chart-house"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">P&L por Mercado</div>
+          <div class="chart-sub">Quais mercados rendem mais</div>
+          <div class="chart-wrap" style="height:180px"><canvas id="chart-market"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── UPLOAD ─────────────────────────── -->
+    <section class="page" id="page-upload">
+      <div class="upload-container">
+        <div class="upload-hero">
+          <h2>📸 Nova Aposta</h2>
+          <p>Envie o print da sua aposta e a IA preenche tudo automaticamente</p>
+        </div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+          <div class="drop-zone-icon">🖼️</div>
+          <div class="drop-zone-text">Clique ou arraste o print aqui</div>
+          <div class="drop-zone-sub">Suporta JPG, PNG, WEBP • Máx 10MB</div>
+          <div class="houses-row">
+            <span class="house-tag">Betano</span>
+            <span class="house-tag">Bet365</span>
+            <span class="house-tag">Superbet</span>
+          </div>
+          <img class="drop-preview" id="drop-preview" alt="Preview" />
+        </div>
+        <input type="file" id="file-input" accept="image/*" style="display:none" onchange="onFileSelect(event)" />
+        
+        <div style="margin-top:16px;text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="openManualInsert('simples')">➕ Inserir Manual (Simples)</button>
+          <button class="btn btn-secondary btn-sm" onclick="openManualInsert('multipla')">➕ Inserir Manual (Múltipla)</button>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-overlay" id="loading-overlay">
+          <div class="spinner"></div>
+          <div class="loading-text">🤖 IA analisando o print<span class="loading-dots"></span></div>
+          <div style="font-size:11px;color:var(--text-muted)">Extraindo dados automaticamente</div>
+        </div>
+
+        <!-- Review Card -->
+        <div class="review-card" id="review-card">
+          <div class="review-header">
+            <div class="review-title">✅ Dados Extraídos — Revise antes de salvar</div>
+            <span class="review-badge badge-simples" id="review-tipo-badge">Simples</span>
+          </div>
+          <div id="review-body"><!-- preenchido por JS --></div>
+          <div class="status-section">
+            <div class="status-label">Status da Aposta</div>
+            <div class="status-options" id="status-options">
+              <div class="status-opt" data-status="green" onclick="selectStatus('green')">🟢 Green</div>
+              <div class="status-opt" data-status="half_green" onclick="selectStatus('half_green')">🟡 Meio Green</div>
+              <div class="status-opt" data-status="red" onclick="selectStatus('red')">🔴 Red</div>
+              <div class="status-opt" data-status="half_red" onclick="selectStatus('half_red')">🟠 Meio Red</div>
+              <div class="status-opt" data-status="reembolso" onclick="selectStatus('reembolso')">⚪ Reembolso</div>
+              <div class="status-opt" data-status="andamento" onclick="selectStatus('andamento')">🔵 Andamento</div>
+            </div>
+          </div>
+          <div class="status-section" style="margin-top:16px;">
+            <div class="status-label">Tipster Responsável</div>
+            <select id="review-tipster" class="field-input">
+              <option value="Lucas">Lucas</option>
+              <option value="Fiorim">Fiorim</option>
+            </select>
+          </div>
+          <div class="review-actions">
+            <button class="btn btn-secondary" onclick="resetUpload()">Cancelar</button>
+            <button class="btn btn-primary" onclick="saveBet()">💾 Salvar Aposta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BETS LIST ──────────────────────── -->
+    <section class="page" id="page-bets">
+      <div class="table-header">
+        <div>
+          <div style="font-size:18px;font-weight:800">Minhas Apostas</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Histórico completo de todas as apostas</div>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="table-filters">
+          <select class="filter-select" id="filter-status" onchange="renderBetsTable()">
+            <option value="">Todos os status</option>
+            <option value="green">🟢 Green</option>
+            <option value="half_green">🟡 Meio Green</option>
+            <option value="red">🔴 Red</option>
+            <option value="half_red">🟠 Meio Red</option>
+            <option value="reembolso">⚪ Reembolso</option>
+            <option value="andamento">🔵 Andamento</option>
+          </select>
+          <select class="filter-select" id="filter-casa" onchange="renderBetsTable()">
+            <option value="">Todas as casas</option>
+            <option value="Betano">Betano</option>
+            <option value="Bet365">Bet365</option>
+            <option value="Superbet">Superbet</option>
+          </select>
+          <select class="filter-select" id="filter-tipo" onchange="renderBetsTable()">
+            <option value="">Todos os tipos</option>
+            <option value="simples">Simples</option>
+            <option value="multipla">Múltipla</option>
+          </select>
+          <select class="filter-select" id="filter-tipster" onchange="renderBetsTable()">
+            <option value="">Todos os Tipsters</option>
+            <option value="Lucas">Lucas</option>
+            <option value="Fiorim">Fiorim</option>
+          </select>
+          <select class="filter-select" id="filter-esporte" onchange="renderBetsTable()">
+            <option value="">Todos os esportes</option>
+            <option value="Futebol">Futebol</option>
+            <option value="Tênis">Tênis</option>
+            <option value="Basquete">Basquete</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table id="bets-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Casa</th>
+                <th>Tipo</th>
+                <th>Partida / Mercado</th>
+                <th>Odd</th>
+                <th>Stake</th>
+                <th>Unidades</th>
+                <th>P&L</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="bets-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ANALYTICS ──────────────────────── -->
+    <section class="page" id="page-analytics">
+      <div class="charts-grid-3" style="margin-top:0">
+        <div class="chart-card">
+          <div class="chart-title">P&L por Esporte</div>
+          <div class="chart-sub">Resultado por modalidade</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-sport"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">P&L por Liga</div>
+          <div class="chart-sub">Top ligas por resultado</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-league"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Win Rate por Casa</div>
+          <div class="chart-sub">% de greens por bookmaker</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-winrate"></canvas></div>
+        </div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">Distribuição de Odds</div>
+          <div class="chart-sub">Em quais odds você aposta mais</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chart-odds"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Streak Atual</div>
+          <div class="chart-sub">Últimas apostas resolvidas</div>
+          <div id="streak-display" style="padding-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS ───────────────────────── -->
+    <section class="page" id="page-settings">
+      <div class="settings-section">
+        <h3>⚙️ Configurações da Banca</h3>
+        <p>Defina sua banca inicial e o valor de cada unidade de aposta.</p>
+        <div class="settings-grid">
+          <div class="field-group">
+            <label class="field-label">💰 Banca Inicial (R$)</label>
+            <input class="field-input" type="number" id="set-bankroll" value="1000" step="50" min="1" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">🔢 Valor de 1 Unidade (R$)</label>
+            <input class="field-input" type="number" id="set-unit" value="10" step="1" min="0.1" />
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+          <button class="btn btn-primary" onclick="saveSettings()">Salvar Configurações</button>
+          <span style="font-size:12px;color:var(--text-muted)" id="settings-feedback"></span>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>🗑️ Zona de Perigo</h3>
+        <p>Ações irreversíveis. Tenha certeza antes de prosseguir.</p>
+        <button class="btn btn-danger" onclick="confirmClear()">Apagar todos os dados</button>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ── MODAL STATUS UPDATE ──────────────── -->
+<div class="modal-overlay" id="modal-status">
+  <div class="modal">
+    <div class="modal-title">Atualizar Status da Aposta</div>
+    <div class="status-options" id="modal-status-options">
+      <div class="status-opt" data-status="green" onclick="modalSelectStatus('green')">🟢 Green</div>
+      <div class="status-opt" data-status="half_green" onclick="modalSelectStatus('half_green')">🟡 Meio Green</div>
+      <div class="status-opt" data-status="red" onclick="modalSelectStatus('red')">🔴 Red</div>
+      <div class="status-opt" data-status="half_red" onclick="modalSelectStatus('half_red')">🟠 Meio Red</div>
+      <div class="status-opt" data-status="reembolso" onclick="modalSelectStatus('reembolso')">⚪ Reembolso</div>
+      <div class="status-opt" data-status="andamento" onclick="modalSelectStatus('andamento')">🔵 Andamento</div>
+    </div>
+    <div style="margin-top:16px">
+      <label class="field-label" style="display:block;margin-bottom:4px">P&L (lucro/prejuízo) em R$</label>
+      <input class="field-input" type="number" id="modal-pnl" step="0.01" placeholder="Ex: 42.50 ou -30.00" />
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Deixe em branco para calcular automaticamente pelo status</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmStatusUpdate()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ──────────────────────────────── -->
+<div id="toast"></div>
+
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
